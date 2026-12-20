@@ -81,10 +81,13 @@
     .envelope-bg {
       position: absolute;
       inset: 0;
-      background:
-        url("https://i.imgur.com/1u9kYtM.jpeg")
-        center / cover no-repeat;
-      filter: brightness(1.05);
+
+      background: linear-gradient(
+        135deg,
+        #fffaf2 0%,
+        #f7f3ee 45%,
+        #e8d8bc 100%
+      );
     }
 
     .envelope-flap {
@@ -844,59 +847,54 @@
   </div>
 
   <script>
-    (() => {
-      const overlay = document.getElementById("envelope-overlay");
-      const seal = overlay?.querySelector(".wax-seal");
-      const languageButton = overlay?.querySelector("[data-lang]");
-      const form = document.getElementById("rsvp-form");
-      const message = document.getElementById("rsvp-message");
+  (() => {
+    const overlay = document.getElementById("envelope-overlay");
+    const seal = overlay?.querySelector(".wax-seal");
+    const languageButton = overlay?.querySelector("[data-lang]");
+    const form = document.getElementById("rsvp-form");
+    const message = document.getElementById("rsvp-message");
 
-      try {
-        document.documentElement.lang =
-          localStorage.getItem("weddingLang") || "sq";
-      } catch {
-        document.documentElement.lang = "sq";
-      }
+    // Gjuha e ftesës
+    document.documentElement.lang = "sq";
 
-      languageButton?.addEventListener("click", () => {
-        const language = languageButton.dataset.lang || "sq";
+    languageButton?.addEventListener("click", () => {
+      document.documentElement.lang = "sq";
+    });
 
-        document.documentElement.lang = language;
+    // Hapja e zarfit
+    seal?.addEventListener("click", () => {
+      overlay.classList.add("is-closing");
 
-        try {
-          localStorage.setItem("weddingLang", language);
-        } catch {
-          // Storage may be unavailable in private or restricted browsers.
-        }
-      });
+      window.setTimeout(() => {
+        overlay.remove();
+      }, 1500);
+    }, { once: true });
 
-      seal?.addEventListener("click", () => {
-        overlay.classList.add("is-closing");
+    // Animacionet e faqes
+    const fadeElements = document.querySelectorAll(".fade-in");
 
-        window.setTimeout(() => {
-          overlay.remove();
-        }, 1500);
-      }, { once: true });
+    if ("IntersectionObserver" in window) {
+      const observer = new IntersectionObserver((entries, currentObserver) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            currentObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.15 });
 
-      const fadeElements = document.querySelectorAll(".fade-in");
+      fadeElements.forEach(element => observer.observe(element));
+    } else {
+      fadeElements.forEach(element => element.classList.add("visible"));
+    }
 
-      if ("IntersectionObserver" in window) {
-        const observer = new IntersectionObserver((entries, currentObserver) => {
-          entries.forEach(entry => {
-            if (entry.isIntersecting) {
-              entry.target.classList.add("visible");
-              currentObserver.unobserve(entry.target);
-            }
-          });
-        }, { threshold: 0.15 });
-
-        fadeElements.forEach(element => observer.observe(element));
-      } else {
-        fadeElements.forEach(element => element.classList.add("visible"));
-      }
-
+    // Konfirmimi në WhatsApp
     form?.addEventListener("submit", event => {
       event.preventDefault();
+
+      if (!form.reportValidity()) {
+        return;
+      }
 
       const name = document.getElementById("name").value.trim();
       const email = document.getElementById("email").value.trim();
@@ -906,7 +904,7 @@
 
       const response = attendance === "yes"
         ? "Po, do të vij"
-        : "Jo, nuk mund të vij";
+        : "Më vjen keq, nuk mund të vij";
 
       const text =
         `Konfirmim dasme - Klaudjo & Brisilda\n\n` +
@@ -916,19 +914,17 @@
         `Pjesëmarrja: ${response}\n` +
         `Shënime: ${notes || "Asnjë"}`;
 
-      const phone = "+13128048920";
+      // Numri i WhatsApp-it
+      const phone = "13128048920";
 
-      const separator = /iPhone|iPad|iPod/i.test(navigator.userAgent)
-        ? "&"
-        : "?";
-
-      window.location.href =
-        `sms:${phone}${separator}body=${encodeURIComponent(text)}`;
+      const whatsappURL =
+        `https://wa.me/${phone}?text=${encodeURIComponent(text)}`;
 
       message.textContent =
-        "Ju lutemi, shtypni Dërgo në aplikacionin e SMS-ve për të përfunduar konfirmimin.";
+        "Ju lutemi, shtypni Dërgo në WhatsApp për të përfunduar konfirmimin.";
+
+      // Hap WhatsApp në të njëjtën skedë
+      window.location.assign(whatsappURL);
     });
-    })();
-  </script>
-</body>
-</html>
+  })();
+</script>
