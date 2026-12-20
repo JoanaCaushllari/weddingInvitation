@@ -1,14 +1,14 @@
 <!DOCTYPE html>
 <html lang="sq">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Klaudjo &amp; Brisilda — Wedding Invitation</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Klaudjo &amp; Brisilda | Ftesë Dasme</title>
 
   <link
-    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&amp;family=Montserrat:wght@300;400;500;600&amp;display=swap"
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Montserrat:wght@300;400;500;600&display=swap"
     rel="stylesheet"
-  />
+  >
 
   <style>
     :root {
@@ -21,9 +21,7 @@
       --white: #ffffff;
     }
 
-    *,
-    *::before,
-    *::after {
+    * {
       box-sizing: border-box;
     }
 
@@ -36,7 +34,7 @@
       overflow-x: hidden;
       background: var(--bg);
       color: var(--text);
-      font-family: "Montserrat", system-ui, sans-serif;
+      font-family: "Montserrat", sans-serif;
     }
 
     a {
@@ -44,33 +42,24 @@
       text-decoration: none;
     }
 
-    button,
-    input,
-    select,
-    textarea {
+    button, input, select, textarea {
       font: inherit;
     }
 
-    .page {
-      min-height: 100vh;
-    }
+    /* ZARFI */
 
-    /* Envelope overlay */
     #envelope-overlay {
       position: fixed;
       inset: 0;
       z-index: 9999;
-      display: grid;
-      place-items: center;
-      overflow: hidden;
       background: #f7f3ee;
       opacity: 1;
       transition: opacity 1s ease;
     }
 
     #envelope-overlay.is-closing {
-      pointer-events: none;
       opacity: 0;
+      pointer-events: none;
     }
 
     .envelope-container {
@@ -81,7 +70,6 @@
     .envelope-bg {
       position: absolute;
       inset: 0;
-
       background: linear-gradient(
         135deg,
         #fffaf2 0%,
@@ -98,10 +86,13 @@
       width: 100%;
       height: 45%;
       transform-origin: top;
-      background: rgba(255, 255, 255, 0.7);
-      clip-path: polygon(0 0, 100% 0, 50% 100%);
-      backdrop-filter: blur(6px);
+      background: rgba(255,255,255,0.7);
+      clip-path: polygon(0 0,100% 0,50% 100%);
       transition: transform 1.4s ease;
+    }
+
+    #envelope-overlay.is-closing .envelope-flap {
+      transform: rotateX(-160deg);
     }
 
     .wax-seal {
@@ -109,29 +100,27 @@
       z-index: 3;
       top: 48%;
       left: 50%;
-      display: grid;
+      transform: translate(-50%,-50%);
       width: 140px;
       height: 140px;
-      place-items: center;
-      border: 4px solid rgba(0, 0, 0, 0.1);
       border-radius: 50%;
-      background: radial-gradient(circle at 30% 30%, #f5d28b, #d9b76a);
-      box-shadow: 0 0 40px rgba(200, 150, 60, 0.4);
+      border: 4px solid rgba(0,0,0,0.1);
+      background: radial-gradient(
+        circle at 30% 30%,
+        #f5d28b,
+        #d9b76a
+      );
+      box-shadow: 0 0 40px rgba(200,150,60,0.4);
       color: #5a4a2a;
       font-family: "Playfair Display", serif;
       font-size: 2.4rem;
       cursor: pointer;
-      transform: translate(-50%, -50%);
       transition: transform 1.2s ease, opacity 1.2s ease;
     }
 
     #envelope-overlay.is-closing .wax-seal {
       opacity: 0;
-      transform: translate(-50%, -50%) scale(0.2);
-    }
-
-    #envelope-overlay.is-closing .envelope-flap {
-      transform: rotateX(-160deg);
+      transform: translate(-50%,-50%) scale(0.2);
     }
 
     .language-select {
@@ -146,155 +135,106 @@
       padding: 10px 20px;
       border: 1px solid var(--gold);
       border-radius: 999px;
-      background: var(--white);
+      background: var(--accent);
       color: var(--text);
-      cursor: pointer;
-      transition: 0.3s;
     }
 
-    .language-select button:hover,
-    .language-select button[aria-pressed="true"] {
-      background: #f5d28b;
-    }
+    /* MUZIKA */
 
-    .wax-seal:focus-visible,
-    .language-select button:focus-visible,
-    .btn:focus-visible,
-    input:focus-visible,
-    select:focus-visible,
-    textarea:focus-visible {
-      outline: 3px solid var(--text);
-      outline-offset: 3px;
-    }
-
-    /* Navigation */
-    header {
+    #music-toggle {
       position: fixed;
-      z-index: 50;
+      bottom: 20px;
+      right: 20px;
+      z-index: 10000;
+      padding: 12px 18px;
+      border: 1px solid var(--gold);
+      border-radius: 50px;
+      background: var(--accent);
+      color: var(--text);
+      font-size: 18px;
+      cursor: pointer;
+      box-shadow: 0 8px 25px rgba(74,63,47,0.15);
+    }
+
+    /* NAVIGIMI */
+
+    header {
+      position: sticky;
       top: 0;
-      right: 0;
-      left: 0;
-      border-bottom: 1px solid rgba(74, 63, 47, 0.08);
-      background: rgba(247, 243, 238, 0.82);
-      backdrop-filter: blur(16px);
+      z-index: 50;
+      background: rgba(247,243,238,0.95);
+      border-bottom: 1px solid rgba(74,63,47,0.1);
     }
 
     .nav {
       display: flex;
       max-width: 1100px;
-      margin: 0 auto;
-      padding: 14px 24px;
-      align-items: center;
+      margin: auto;
+      padding: 18px 24px;
       justify-content: space-between;
+      align-items: center;
     }
 
     .nav-logo {
-      color: var(--gold);
       font-family: "Playfair Display", serif;
+      color: var(--gold);
       font-size: 1.1rem;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
     }
 
     .nav-links {
       display: flex;
       gap: 18px;
-      align-items: center;
-      font-size: 0.82rem;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
+      font-size: 0.85rem;
     }
 
-    .nav-links a {
-      position: relative;
-      padding-bottom: 4px;
-    }
+    /* HERO */
 
-    .nav-links a::after {
-      content: "";
-      position: absolute;
-      bottom: 0;
-      left: 0;
-      width: 0;
-      height: 1px;
-      background: linear-gradient(90deg, var(--accent), var(--accent-2));
-      transition: width 0.25s ease;
-    }
-
-    .nav-links a:hover::after,
-    .nav-links a:focus-visible::after {
-      width: 100%;
-    }
-
-    /* Hero */
     .hero {
-      position: relative;
+      min-height: 90vh;
       display: grid;
-      min-height: 100vh;
-      padding: 120px 24px 80px;
       place-items: center;
+      padding: 80px 24px;
     }
 
     .hero-inner {
       display: grid;
-      width: min(1100px, 100%);
-      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      width: min(1100px,100%);
+      grid-template-columns: 1.2fr 1fr;
       gap: 40px;
       align-items: center;
     }
 
-    .hero-eyebrow,
-    .section-label,
-    .detail-label {
-      margin-bottom: 12px;
+    .hero-eyebrow {
       color: var(--muted);
-      font-size: 0.78rem;
-      letter-spacing: 0.28em;
+      letter-spacing: 0.25em;
       text-transform: uppercase;
+      font-size: 0.8rem;
     }
 
     .hero-names {
-      margin-bottom: 12px;
+      margin: 20px 0;
       font-family: "Playfair Display", serif;
-      font-size: clamp(2.8rem, 7vw, 4.6rem);
-      line-height: 1.05;
-    }
-
-    .hero-names span {
-      display: inline-block;
-      background: linear-gradient(120deg, var(--accent), var(--gold), var(--accent-2));
-      background-clip: text;
-      -webkit-background-clip: text;
-      color: transparent;
-    }
-
-    .hero-names .hero-ampersand {
-      margin: 0 8px;
-      font-size: 0.65em;
-      opacity: 0.7;
-    }
-
-    .hero-date,
-    .hero-location {
-      color: var(--muted);
-      font-size: 0.95rem;
-      margin-bottom: 10px;
+      font-size: clamp(2.8rem,7vw,4.6rem);
+      line-height: 1.1;
+      color: var(--gold);
     }
 
     .hero-date {
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
+      margin-bottom: 12px;
+      letter-spacing: 0.15em;
+      color: var(--muted);
     }
 
     .hero-location {
       margin-bottom: 8px;
+      color: var(--muted);
     }
 
     .hero-text {
       max-width: 520px;
-      margin: 20px 0 28px;
+      margin: 24px 0;
+      line-height: 1.8;
       color: var(--muted);
-      line-height: 1.75;
     }
 
     .hero-actions {
@@ -305,142 +245,109 @@
 
     .btn {
       display: inline-flex;
-      min-height: 44px;
       align-items: center;
       justify-content: center;
-      padding: 11px 22px;
-      border: 1px solid rgba(74, 63, 47, 0.18);
+      padding: 12px 24px;
       border-radius: 999px;
+      border: 1px solid var(--gold);
       background: transparent;
       color: var(--text);
-      font-size: 0.82rem;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
       cursor: pointer;
-      transition: 0.25s ease;
+      font-size: 0.85rem;
     }
 
     .btn-primary {
-      border-color: transparent;
-      background: radial-gradient(circle at top left, var(--accent), var(--accent-2));
-      color: #050608;
-      box-shadow: 0 12px 30px rgba(74, 63, 47, 0.18);
-    }
-
-    .btn-primary:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 16px 40px rgba(74, 63, 47, 0.24);
-    }
-
-    .btn-outline:hover {
-      background: rgba(255, 255, 255, 0.65);
-    }
-
-    .hero-gallery {
-      position: relative;
-      display: grid;
-      min-height: 360px;
-      place-items: center;
+      background: linear-gradient(
+        120deg,
+        var(--accent),
+        var(--accent-2)
+      );
     }
 
     .date-card {
       display: grid;
-      width: 260px;
-      aspect-ratio: 1;
       place-items: center;
-      border: 1px solid rgba(74, 63, 47, 0.08);
+      width: 260px;
+      height: 260px;
+      margin: auto;
       border-radius: 50%;
       background: radial-gradient(
         circle at top,
-        #f3c9c9 0,
-        #f5d28b 45%,
-        #c9f3e0 100%
+        #f3c9c9,
+        #f5d28b,
+        #c9f3e0
       );
-      box-shadow: 0 30px 50px rgba(74, 63, 47, 0.18);
+      box-shadow: 0 30px 50px rgba(74,63,47,0.18);
       text-align: center;
     }
 
     .date-card h3 {
-      margin: 0 0 12px;
       font-family: "Playfair Display", serif;
-      font-size: 1.35rem;
     }
 
     .date-card span {
       display: block;
-      margin-top: 5px;
-      font-size: 0.75rem;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
+      margin-top: 8px;
     }
 
-    /* Sections */
+    /* SEKSIONET */
+
     section {
       padding: 80px 24px;
     }
 
     .section-inner {
-      width: min(900px, 100%);
-      margin: 0 auto;
+      max-width: 900px;
+      margin: auto;
     }
 
     .section-label {
       text-align: center;
+      color: var(--muted);
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      font-size: 0.8rem;
     }
 
     .section-title {
-      margin: 0 0 18px;
       text-align: center;
       font-family: "Playfair Display", serif;
-      font-size: clamp(2rem, 5vw, 2.8rem);
+      font-size: 2.5rem;
     }
 
     .section-subtitle {
       max-width: 540px;
       margin: 0 auto 32px;
-      color: var(--muted);
-      line-height: 1.7;
       text-align: center;
+      line-height: 1.7;
+      color: var(--muted);
     }
 
     #details {
-      background: rgba(255, 255, 255, 0.35);
+      background: rgba(255,255,255,0.35);
     }
 
-    .detail-card {
+    .detail-card, .rsvp-card {
       max-width: 700px;
-      margin: 0 auto;
+      margin: auto;
       padding: 28px;
-      border: 1px solid rgba(74, 63, 47, 0.1);
       border-radius: 24px;
-      background: rgba(255, 255, 255, 0.75);
-      box-shadow: 0 18px 50px rgba(74, 63, 47, 0.08);
-    }
-
-    .schedule-list {
-      display: grid;
-      gap: 0;
-      margin-top: 18px;
+      background: rgba(255,255,255,0.8);
+      box-shadow: 0 18px 50px rgba(74,63,47,0.08);
     }
 
     .schedule-item {
       display: flex;
-      align-items: center;
       justify-content: space-between;
       gap: 20px;
-      padding: 12px 0;
-      border-bottom: 1px solid rgba(74, 63, 47, 0.08);
-    }
-
-    .schedule-item:last-child {
-      border-bottom: 0;
+      padding: 14px 0;
+      border-bottom: 1px solid rgba(74,63,47,0.1);
     }
 
     .schedule-time {
       color: var(--gold);
       font-family: "Playfair Display", serif;
-      font-size: 1.15rem;
-      font-weight: 600;
+      font-size: 1.2rem;
     }
 
     .schedule-event {
@@ -448,29 +355,19 @@
     }
 
     /* RSVP */
+
     .rsvp-card {
       max-width: 520px;
-      margin: 0 auto;
-      padding: 26px 24px 24px;
-      border: 1px solid rgba(74, 63, 47, 0.1);
-      border-radius: 22px;
-      background: rgba(255, 255, 255, 0.78);
-      box-shadow: 0 24px 60px rgba(74, 63, 47, 0.1);
-      backdrop-filter: blur(18px);
     }
 
     .rsvp-card h3 {
-      margin: 0 0 6px;
       text-align: center;
       font-family: "Playfair Display", serif;
-      font-size: 1.4rem;
     }
 
-    .rsvp-card > p {
-      margin: 0 0 18px;
-      color: var(--muted);
-      font-size: 0.9rem;
+    .rsvp-card p {
       text-align: center;
+      color: var(--muted);
     }
 
     form {
@@ -478,73 +375,37 @@
       gap: 14px;
     }
 
-    form div {
-      min-width: 0;
-    }
-
     label {
       display: block;
+      font-size: 0.8rem;
       color: var(--muted);
-      font-size: 0.76rem;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
     }
 
-    input,
-    select,
-    textarea {
+    input, select, textarea {
       width: 100%;
       margin-top: 6px;
-      border: 1px solid rgba(74, 63, 47, 0.16);
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.9);
-      color: var(--text);
-      padding: 10px 14px;
-      outline: none;
+      padding: 12px;
+      border: 1px solid #ddd;
+      border-radius: 12px;
+      background: white;
     }
 
     textarea {
       min-height: 90px;
-      border-radius: 16px;
       resize: vertical;
     }
 
-    input:focus,
-    select:focus,
-    textarea:focus {
-      border-color: var(--gold);
-      box-shadow: 0 0 0 3px rgba(217, 183, 106, 0.18);
-    }
-
     .rsvp-footer {
-      min-height: 20px;
-      margin-top: 12px;
-      color: var(--muted);
-      font-size: 0.82rem;
+      margin-top: 14px;
       text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
     }
 
     footer {
-      padding: 40px 24px 30px;
-      color: var(--muted);
-      font-size: 0.8rem;
+      padding: 40px 24px;
       text-align: center;
-    }
-
-    .footer-heart {
-      margin: 0 4px;
-      color: var(--gold);
-    }
-
-    .fade-in {
-      opacity: 0;
-      transform: translateY(16px);
-      transition: opacity 0.7s ease, transform 0.7s ease;
-    }
-
-    .fade-in.visible {
-      opacity: 1;
-      transform: translateY(0);
+      color: var(--muted);
     }
 
     @media (max-width: 900px) {
@@ -552,379 +413,357 @@
         grid-template-columns: 1fr;
       }
 
-      .hero-gallery {
-        min-height: 300px;
-      }
-
-      .nav-logo {
-        display: none;
-      }
-
       .nav {
-        justify-content: center;
+        flex-direction: column;
+        gap: 12px;
       }
     }
 
     @media (max-width: 540px) {
-      .nav-links {
-        gap: 10px;
-        font-size: 0.72rem;
-      }
-
-      .hero {
-        padding-top: 100px;
-      }
-
-      .hero-names {
-        font-size: 2.7rem;
-      }
-
       .hero-actions {
         flex-direction: column;
       }
 
-      .hero-actions .btn {
-        width: 100%;
-      }
-
       .date-card {
         width: 220px;
+        height: 220px;
       }
 
-      .schedule-item {
-        align-items: flex-start;
-      }
-
-      .wax-seal {
-        width: 120px;
-        height: 120px;
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      html {
-        scroll-behavior: auto;
-      }
-
-      *,
-      *::before,
-      *::after {
-        transition-duration: 0.01ms !important;
-        animation-duration: 0.01ms !important;
+      .nav-links {
+        gap: 10px;
+        font-size: 0.75rem;
       }
     }
   </style>
 </head>
 
 <body>
-  <!-- Envelope intro -->
+
+  <!-- MUZIKA -->
+  <audio id="wedding-music" loop preload="none">
+    <source src="ordinary.mp3" type="audio/mpeg">
+  </audio>
+
+  <button
+    id="music-toggle"
+    type="button"
+    aria-label="Aktivizo muzikën"
+  >
+    ♫ ▶
+  </button>
+
+  <!-- ZARFI -->
   <div id="envelope-overlay">
-    <div class="language-select" aria-label="Zgjidhni gjuhën">
-      <button type="button" data-lang="sq" aria-pressed="true">
-        Shqip
-      </button>
+    <div class="language-select">
+      <button type="button">Shqip</button>
     </div>
 
-    <div class="envelope-container" aria-label="Zarf dhe vulë dasme">
-      <div class="envelope-bg" aria-hidden="true"></div>
-      <div class="envelope-flap" aria-hidden="true"></div>
+    <div class="envelope-container">
+      <div class="envelope-bg"></div>
+      <div class="envelope-flap"></div>
 
-      <button
-        class="wax-seal"
-        type="button"
-        aria-label="Hap ftesën"
-      >
+      <button class="wax-seal" type="button" aria-label="Hap ftesën">
         K &amp; B
       </button>
     </div>
   </div>
 
-  <div class="page">
-    <header>
-      <nav class="nav" aria-label="Navigimi kryesor">
-        <div class="nav-logo">Klaudjo &amp; Brisilda</div>
+  <header>
+    <nav class="nav">
+      <div class="nav-logo">Klaudjo &amp; Brisilda</div>
 
-        <div class="nav-links">
-          <a href="#story">Historia</a>
-          <a href="#details">Detajet</a>
-          <a href="#rsvp">Konfirmimi</a>
-        </div>
-      </nav>
-    </header>
+      <div class="nav-links">
+        <a href="#story">Historia</a>
+        <a href="#details">Detajet</a>
+        <a href="#rsvp">Konfirmimi</a>
+      </div>
+    </nav>
+  </header>
 
-    <main>
-      <section class="hero" id="story">
-        <div class="hero-inner">
-          <div class="hero-copy fade-in">
-            <div class="hero-eyebrow">
-              Ju ftojmë me shumë dashuri
-            </div>
+  <main>
 
-            <div class="hero-names">
-              <span>Klaudjo</span>
-              <span class="hero-ampersand">&amp;</span>
-              <span>Brisilda</span>
-            </div>
+    <!-- FTESA -->
+    <section class="hero" id="story">
+      <div class="hero-inner">
 
-            <div class="hero-date">
-              E dielë · 15 Gusht 2027 · 18:00
-            </div>
-
-            <div class="hero-location">
-              Priel Palace Wedding Park
-            </div>
-
-            <div class="hero-location">
-              Polizhan, Dimal, Shqipëri
-            </div>
-
-            <p class="hero-text">
-              Me zemrat plot gëzim dhe dashuri, ju ftojmë të bëheni pjesë
-              e një mbrëmjeje magjike. Le të ndajmë së bashku buzëqeshje,
-              përqafime dhe kujtime të paharrueshme, duke festuar dashurinë
-              me kokteje, një darkë festive dhe vallëzim deri në orët e vona.
-            </p>
-
-            <div class="hero-actions">
-              <a href="#rsvp" class="btn btn-primary">
-                Konfirmo pjesëmarrjen
-              </a>
-              <a href="#details" class="btn btn-outline">
-                Shiko detajet
-              </a>
-            </div>
+        <div>
+          <div class="hero-eyebrow">
+            Ju ftojmë me shumë dashuri
           </div>
 
-          <div class="hero-gallery fade-in">
-            <div class="date-card">
-              <div>
-                <h3>Rezervoni datën</h3>
-                <span>15 · 08 · 2027</span>
-                <span>18:00</span>
-              </div>
-            </div>
+          <div class="hero-names">
+            Klaudjo &amp; Brisilda
           </div>
-        </div>
-      </section>
 
-      <section id="details">
-        <div class="section-inner fade-in">
-          <div class="section-label">Detajet e dasmës</div>
+          <div class="hero-date">
+            E dielë · 15 Gusht 2027 · 18:00
+          </div>
 
-          <h2 class="section-title">Rrjedha e mbrëmjes</h2>
+          <div class="hero-location">
+            Priel Palace Wedding Park
+          </div>
 
-          <p class="section-subtitle">
-            Ju presim me gëzim për një ceremoni, një darkë festive dhe
-            një natë plot muzikë dhe vallëzim.
+          <div class="hero-location">
+            Polizhan, Dimal, Shqipëri
+          </div>
+
+          <p class="hero-text">
+            Me zemrat plot gëzim dhe dashuri, ju ftojmë të bëheni pjesë
+            e një mbrëmjeje magjike. Le të ndajmë së bashku buzëqeshje,
+            përqafime dhe kujtime të paharrueshme, duke festuar dashurinë
+            me kokteje, një darkë festive dhe vallëzim deri në orët e vona.
           </p>
 
-          <div class="detail-card">
-            <div class="schedule-list">
+          <div class="hero-actions">
+            <a href="#rsvp" class="btn btn-primary">
+              Konfirmo pjesëmarrjen
+            </a>
 
-              <div class="schedule-item">
-                <span class="schedule-time">18:00</span>
-                <span class="schedule-event">Mbërritja e të ftuarve dhe koktejle</span>
-              </div>
+            <a href="#details" class="btn">
+              Shiko detajet
+            </a>
+          </div>
+        </div>
 
-              <div class="schedule-item">
-                <span class="schedule-time">19:00</span>
-                <span class="schedule-event">Hyrja në sallë</span>
-              </div>
+        <div class="date-card">
+          <div>
+            <h3>Rezervoni datën</h3>
+            <span>15 · 08 · 2027</span>
+            <span>18:00</span>
+          </div>
+        </div>
 
-              <div class="schedule-item">
-                <span class="schedule-time">20:00</span>
-                <span class="schedule-event">Dalja e nuses</span>
-              </div>
+      </div>
+    </section>
 
-              <div class="schedule-item">
-                <span class="schedule-time">21:00</span>
-                <span class="schedule-event">Shtrimi i darkës</span>
-              </div>
+    <!-- DETAJET -->
+    <section id="details">
+      <div class="section-inner">
+
+        <div class="section-label">
+          Detajet e dasmës
+        </div>
+
+        <h2 class="section-title">
+          Rrjedha e mbrëmjes
+        </h2>
+
+        <p class="section-subtitle">
+          Ju presim me gëzim për një ceremoni, një darkë festive
+          dhe një natë plot muzikë dhe vallëzim.
+        </p>
+
+        <div class="detail-card">
+
+          <div class="schedule-item">
+            <span class="schedule-time">18:00</span>
+            <span class="schedule-event">
+              Mbërritja e të ftuarve dhe koktejle
+            </span>
+          </div>
+
+          <div class="schedule-item">
+            <span class="schedule-time">19:00</span>
+            <span class="schedule-event">Hyrja në sallë</span>
+          </div>
+
+          <div class="schedule-item">
+            <span class="schedule-time">20:00</span>
+            <span class="schedule-event">Dalja e nuses</span>
+          </div>
+
+          <div class="schedule-item">
+            <span class="schedule-time">21:00</span>
+            <span class="schedule-event">Shtrimi i darkës</span>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- KONFIRMIMI -->
+    <section id="rsvp">
+      <div class="section-inner">
+
+        <div class="section-label">Konfirmimi</div>
+
+        <h2 class="section-title">
+          Na tregoni nëse vini
+        </h2>
+
+        <p class="section-subtitle">
+          Konfirmoni pjesëmarrjen tuaj që të rezervojmë një vend
+          për ju në tavolinë dhe në pistën e vallëzimit.
+        </p>
+
+        <div class="rsvp-card">
+          <h3>Konfirmoni pjesëmarrjen</h3>
+          <p>Plotësoni të dhënat tuaja më poshtë.</p>
+
+          <form id="rsvp-form">
+
+            <div>
+              <label for="name">Emri i plotë</label>
+              <input
+                id="name"
+                type="text"
+                required
+                placeholder="Emri juaj"
+              >
             </div>
-          </div>
+
+            <div>
+              <label for="email">Email</label>
+              <input
+                id="email"
+                type="email"
+                required
+                placeholder="ju@example.com"
+              >
+            </div>
+
+            <div>
+              <label for="guests">Numri i personave</label>
+              <select id="guests" required>
+                <option value="">Zgjidhni</option>
+                <option value="1">Vetëm unë</option>
+                <option value="2">2 persona</option>
+                <option value="3">3 persona</option>
+                <option value="4">4 persona</option>
+                <option value="5">5 persona</option>
+                <option value="6">6 persona</option>
+                <option value="7">7 persona</option>
+                <option value="8">8 persona</option>
+                <option value="9">9 persona</option>
+                <option value="10">10 persona</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="attendance">Pjesëmarrja</label>
+              <select id="attendance" required>
+                <option value="">Zgjidhni</option>
+                <option value="yes">Do të vij</option>
+                <option value="no">
+                  Më vjen keq, nuk mund të vij
+                </option>
+              </select>
+            </div>
+
+            <div>
+              <label for="notes">
+                Shënime (ushqim, alergji etj.)
+              </label>
+              <textarea
+                id="notes"
+                placeholder="Çfarë duhet të dimë?"
+              ></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary">
+              Dërgo konfirmimin
+            </button>
+
+          </form>
+
+          <div class="rsvp-footer" id="rsvp-message"></div>
         </div>
-      </section>
 
-      <section id="rsvp">
-        <div class="section-inner fade-in">
-          <div class="section-label">Konfirmimi</div>
+      </div>
+    </section>
 
-          <h2 class="section-title">Na tregoni nëse vini</h2>
+  </main>
 
-          <p class="section-subtitle">
-            Konfirmoni pjesëmarrjen tuaj që të rezervojmë një vend për ju
-            në tabelë dhe në pistën e vallëzimit.
-          </p>
-
-          <div class="rsvp-card">
-            <h3>Konfirmoni pjesëmarrjen.</h3>
-
-            <p>Plotësoni të dhënat tuaja më poshtë.</p>
-
-            <form id="rsvp-form">
-              <div>
-                <label for="name">Emri i plotë</label>
-                <input
-                  id="name"
-                  name="name"
-                  type="text"
-                  required
-                  autocomplete="name"
-                  placeholder="Emri juaj"
-                />
-              </div>
-
-              <div>
-                <label for="email">Email</label>
-                <input
-                  id="email"
-                  name="email"
-                  type="email"
-                  required
-                  autocomplete="email"
-                  placeholder="ju@example.com"
-                />
-              </div>
-
-              <div>
-                <label for="guests">Numri i personave</label>
-                <select id="guests" name="guests" required>
-                  <option value="">Zgjidhni</option>
-                  <option value="1">Vetëm unë</option>
-                  <option value="2">2 persona</option>
-                  <option value="3">3 persona</option>
-                  <option value="4">4 persona</option>
-                  <option value="5">5 persona</option>
-                  <option value="6">6 persona</option>
-                  <option value="7">7 persona</option>
-                  <option value="8">8 persona</option>
-                  <option value="9">9 persona</option>
-                  <option value="10">10 persona</option>
-                </select>
-              </div>
-
-              <div>
-                <label for="attendance">Pjesëmarrja</label>
-                <select id="attendance" name="attendance" required>
-                  <option value="">Zgjidhni</option>
-                  <option value="yes">Do të vij</option>
-                  <option value="no">Më vjen keq, nuk mund të vij</option>
-                </select>
-              </div>
-
-              <div>
-                <label for="notes">
-                  Shënime (ushqim, allergji etj.)
-                </label>
-                <textarea
-                  id="notes"
-                  name="notes"
-                  placeholder="Çfarë duhet të dimë?"
-                ></textarea>
-              </div>
-
-              <button type="submit" class="btn btn-primary">
-                Dërgo konfirmimin
-              </button>
-            </form>
-
-            <div
-              class="rsvp-footer"
-              id="rsvp-message"
-              role="status"
-              aria-live="polite"
-            ></div>
-          </div>
-        </div>
-      </section>
-    </main>
-
-    <footer>
-      Krijuar me
-      <span class="footer-heart" aria-label="dashuri">♥</span>
-      për një natë që do ta mbani mend.
-    </footer>
-  </div>
+  <footer>
+    Krijuar me ♥ për një natë që do ta mbani mend.
+  </footer>
 
   <script>
-  (() => {
-    const overlay = document.getElementById("envelope-overlay");
-    const seal = overlay?.querySelector(".wax-seal");
-    const languageButton = overlay?.querySelector("[data-lang]");
-    const form = document.getElementById("rsvp-form");
-    const message = document.getElementById("rsvp-message");
+    (() => {
+      const overlay = document.getElementById("envelope-overlay");
+      const seal = document.querySelector(".wax-seal");
+      const music = document.getElementById("wedding-music");
+      const musicToggle = document.getElementById("music-toggle");
+      const form = document.getElementById("rsvp-form");
+      const message = document.getElementById("rsvp-message");
 
-    // Gjuha e ftesës
-    document.documentElement.lang = "sq";
+      function updateMusicButton() {
+        const playing = !music.paused;
 
-    languageButton?.addEventListener("click", () => {
-      document.documentElement.lang = "sq";
-    });
-
-    // Hapja e zarfit
-    seal?.addEventListener("click", () => {
-      overlay.classList.add("is-closing");
-
-      window.setTimeout(() => {
-        overlay.remove();
-      }, 1500);
-    }, { once: true });
-
-    // Animacionet e faqes
-    const fadeElements = document.querySelectorAll(".fade-in");
-
-    if ("IntersectionObserver" in window) {
-      const observer = new IntersectionObserver((entries, currentObserver) => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("visible");
-            currentObserver.unobserve(entry.target);
-          }
-        });
-      }, { threshold: 0.15 });
-
-      fadeElements.forEach(element => observer.observe(element));
-    } else {
-      fadeElements.forEach(element => element.classList.add("visible"));
-    }
-
-    // Konfirmimi në WhatsApp
-    form?.addEventListener("submit", event => {
-      event.preventDefault();
-
-      if (!form.reportValidity()) {
-        return;
+        musicToggle.textContent = playing ? "♫ ⏸" : "♫ ▶";
+        musicToggle.setAttribute(
+          "aria-label",
+          playing ? "Ndalo muzikën" : "Aktivizo muzikën"
+        );
       }
 
-      const name = document.getElementById("name").value.trim();
-      const email = document.getElementById("email").value.trim();
-      const guests = document.getElementById("guests").value;
-      const attendance = document.getElementById("attendance").value;
-      const notes = document.getElementById("notes").value.trim();
+      // Hap zarfin dhe nis muzikën
+      seal.addEventListener("click", () => {
+        music.volume = 0.5;
 
-      const response = attendance === "yes"
-        ? "Po, do të vij"
-        : "Më vjen keq, nuk mund të vij";
+        music.play().catch(error => {
+          console.log("Muzika nuk mund të fillojë:", error);
+        });
 
-      const text =
-        `Konfirmim dasme - Klaudjo & Brisilda\n\n` +
-        `Emri: ${name}\n` +
-        `Email: ${email}\n` +
-        `Numri i personave: ${guests}\n` +
-        `Pjesëmarrja: ${response}\n` +
-        `Shënime: ${notes || "Asnjë"}`;
+        overlay.classList.add("is-closing");
 
-      // Numri i WhatsApp-it
-      const phone = "13128048920";
+        setTimeout(() => {
+          overlay.remove();
+        }, 1500);
+      }, { once: true });
 
-      const whatsappURL =
-        `https://wa.me/${phone}?text=${encodeURIComponent(text)}`;
+      // Play / Pause
+      musicToggle.addEventListener("click", () => {
+        if (music.paused) {
+          music.play().catch(error => {
+            console.log("Muzika nuk mund të luhet:", error);
+          });
+        } else {
+          music.pause();
+        }
+      });
 
-      message.textContent =
-        "Ju lutemi, shtypni Dërgo në WhatsApp për të përfunduar konfirmimin.";
+      music.addEventListener("play", updateMusicButton);
+      music.addEventListener("pause", updateMusicButton);
 
-      // Hap WhatsApp në të njëjtën skedë
-      window.location.assign(whatsappURL);
-    });
-  })();
-</script>
+      updateMusicButton();
+
+      // WhatsApp RSVP
+      form.addEventListener("submit", event => {
+        event.preventDefault();
+
+        if (!form.reportValidity()) return;
+
+        const name = document.getElementById("name").value.trim();
+        const email = document.getElementById("email").value.trim();
+        const guests = document.getElementById("guests").value;
+        const attendance = document.getElementById("attendance").value;
+        const notes = document.getElementById("notes").value.trim();
+
+        const response = attendance === "yes"
+          ? "Po, do të vij"
+          : "Më vjen keq, nuk mund të vij";
+
+        const text =
+          `Konfirmim dasme - Klaudjo & Brisilda\n\n` +
+          `Emri: ${name}\n` +
+          `Email: ${email}\n` +
+          `Numri i personave: ${guests}\n` +
+          `Pjesëmarrja: ${response}\n` +
+          `Shënime: ${notes || "Asnjë"}`;
+
+        const phone = "13128048920";
+
+        const whatsappURL =
+          `https://wa.me/${phone}?text=${encodeURIComponent(text)}`;
+
+        message.textContent =
+          "Ju lutemi, shtypni Dërgo në WhatsApp për të përfunduar konfirmimin.";
+
+        window.location.assign(whatsappURL);
+      });
+    })();
+  </script>
+
+</body>
+</html>
